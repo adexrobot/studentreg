@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration — Sulu State University</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f4f8', 100: '#dce4ef', 500: '#003080', 600: '#00205b',
+              700: '#001a4d', 800: '#00205b', 900: '#001540',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen">
+  <header class="site-header">
+    <div class="site-header__inner max-w-4xl mx-auto px-4 py-5 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="flex items-center gap-2">
+            <img
+              src="/images/ssu-logo.png"
+              alt="Sulu State University Logo"
+              class="site-header__logo h-16 w-auto sm:h-20 shrink-0"
+            />
+            <img
+              src="/images/scpe1.png"
+              alt="SCPE Logo"
+              class="site-header__logo h-16 w-auto sm:h-20 shrink-0"
+            />
+          </div>
+          <div>
+            <h6 class="site-header__subtitle mt-1 text-sm sm:text-base">Sulu State University</h6>
+            <h3 class="site-header__title text-xl sm:text-2xl leading-tight">School of Computer Engineering</h3>
+            <h6 class="site-header__subtitle mt-1 text-sm sm:text-base">Capitol Site, Bangkal, Patikul Sulu</h6>
+            <!-- <h1 class="site-header__subtitle mt-1 text-sm sm:text-base"><span class="site-header__accent">SCHOOL OF COMPUTER ENGINEERING</span></h1> -->
+          </div>
+        </div>
+        <a href="/admin" class="btn btn--ghost px-4 py-2 text-sm shrink-0">Admin Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-8 sm:px-6">
+    <!-- Success overlay -->
+    <div id="successModal" class="modal-overlay hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
+      <div class="modal-card bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 text-center">
+        <div class="modal-card__icon w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center">
+          <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+          </svg>
+        </div>
+        <h2 class="text-xl font-bold text-slate-900">Registration Submitted!</h2>
+        <p id="successMessage" class="mt-2 text-slate-600">Your application has been received successfully.</p>
+        <p id="successId" class="mt-1 text-sm text-slate-500"></p>
+        <button type="button" id="closeSuccess" class="btn btn--primary mt-6 px-6 py-2.5">Close</button>
+      </div>
+    </div>
+
+    <form id="registrationForm" class="registration-form space-y-8" novalidate>
+      <!-- Personal Information -->
+      <section class="form-section">
+        <div class="form-section__header">
+          <h2>Personal Information</h2>
+        </div>
+        <div class="form-section__body space-y-5">
+          <div>
+            <label for="full_name" class="block text-sm font-medium text-slate-700 mb-1">Full Name <span class="required">*</span></label>
+            <input type="text" id="full_name" name="full_name" required
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition"
+              placeholder="As shown on official documents" />
+            <p class="error-msg hidden text-red-600 text-xs mt-1"></p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="date_of_birth" class="block text-sm font-medium text-slate-700 mb-1">Date of Birth <span class="required">*</span></label>
+              <input type="date" id="date_of_birth" name="date_of_birth" required
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition" />
+              <p class="error-msg hidden text-red-600 text-xs mt-1"></p>
+            </div>
+            <div>
+              <span class="block text-sm font-medium text-slate-700 mb-2">Gender <span class="required">*</span></span>
+              <div class="flex flex-wrap gap-4" data-radio-group="gender">
+                <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="gender" value="Male" class="text-brand-600" /> Male</label>
+                <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="gender" value="Female" class="text-brand-600" /> Female</label>
+                <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="gender" value="Prefer not to say" class="text-brand-600" /> Prefer not to say</label>
+              </div>
+              <p class="error-msg hidden text-red-600 text-xs mt-1"></p>
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-sm font-medium text-slate-700 mb-2">Civil Status <span class="required">*</span></span>
+            <div class="flex flex-wrap gap-4" data-radio-group="civil_status">
+              <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="civil_status" value="Married" class="text-brand-600" /> Married</label>
+              <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="civil_status" value="Single" class="text-brand-600" /> Single</label>
+              <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="civil_status" value="Widow" class="text-brand-600" /> Widow</label>
+              <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="civil_status" value="Separate" class="text-brand-600" /> Separate</label>
+            </div>
+            <p class="error-msg hidden text-red-600 text-xs mt-1"></p>
+          </div>
+
+          <div>
+            <label for="residential_address" class="block text-sm font-medium text-slate-700 mb-1">Current Residential Address <span class="required">*</span></label>
+            <textarea id="residential_address" name="residential_address" rows="3" required
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition resize-y"
+              placeholder="Street, city, province, postal code"></textarea>
+            <p class="error-msg hidden text-red-600 text-xs mt-1"></p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="phone" class="block text-sm font-medium text-slate-700 mb-1">Primary Phone Number <span class="required">*</span></label>
+              <input type="tel" id="phone" name="phone" required
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition"
+                placeholder="+63 9XX XXX XXXX" />
+              <p class="error-msg hidden text-red-600 text-xs mt-1"></p>
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Email Address <span class="required">*</span></label>
+              <input type="email" id="email" name="email" required
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition"
+                placeholder="you@example.com" />
+              <p class="error-msg hidden text-red-600 text-xs mt-1"></p>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <span class="block text-sm font-medium text-slate-700 mb-2">Citizenship Status <span class="required">*</span></span>
+              <div class="space-y-2" data-radio-group="citizenship_status">
+                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="citizenship_status" value="Citizen" class="text-brand-600" /> Citizen</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="citizenship_status" value="Permanent Resident" class="text-brand-600" /> Permanent Resident</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="citizenship_status" value="International Student" class="text-brand-600" /> International Student</label>
+              </div>
+              <p class="error-msg hidden text-red-600 text-xs mt-1"></p>
+            </div>
+            <div>
+              <span class="block text-sm font-medium text-slate-700 mb-2">Academic Status <span class="required">*</span></span>
+              <div class="space-y-2" data-radio-group="academic_status">
+                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="academic_status" value="Freshies" class="text-brand-600" /> Freshies</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="academic_status" value="Transferee" class="text-brand-600" /> Transferee</label>
+              </div>
+              <p class="error-msg hidden text-red-600 text-xs mt-1"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Academic Information -->
+      <section class="form-section">
+        <div class="form-section__header">
+          <h2>Academic Information</h2>
+        </div>
+        <div class="form-section__body space-y-5">
+          <div>
+            <label for="gpa" class="block text-sm font-medium text-slate-700 mb-1">High School / Previous Institution GPA or Final Grade (%) <span class="required">*</span></label>
+            <input type="number" id="gpa" name="gpa" min="88" max="100" step="0.01" required
+              class="w-full sm:w-48 rounded-lg border border-slate-300 px-3 py-2 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition"
+              placeholder="88.00" />
+            <p class="text-xs text-slate-500 mt-1">Minimum required: 88%</p>
+            <p class="error-msg hidden text-red-600 text-xs mt-1"></p>
+          </div>
+
+          <div>
+            <span class="block text-sm font-medium text-slate-700 mb-2">Extracurricular Activities</span>
+            <div class="grid sm:grid-cols-2 gap-2">
+              <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-slate-50"><input type="checkbox" name="extracurricular" value="Sports/Athletics" class="rounded text-brand-600" /> Sports / Athletics</label>
+              <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-slate-50"><input type="checkbox" name="extracurricular" value="Clubs/Organizations" class="rounded text-brand-600" /> Clubs / Organizations</label>
+              <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-slate-50"><input type="checkbox" name="extracurricular" value="Student Government/Leadership" class="rounded text-brand-600" /> Student Government / Leadership</label>
+              <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-slate-50"><input type="checkbox" name="extracurricular" value="Community Service/Volunteer Work" class="rounded text-brand-600" /> Community Service / Volunteer Work</label>
+              <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-slate-50"><input type="checkbox" name="extracurricular" value="Arts/Culture" class="rounded text-brand-600" /> Arts / Culture</label>
+              <label class="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-slate-50"><input type="checkbox" name="extracurricular" value="Part-time Employment" class="rounded text-brand-600" /> Part-time Employment</label>
+            </div>
+          </div>
+
+          <div>
+            <label for="academic_goals_essay" class="block text-sm font-medium text-slate-700 mb-1">Academic Goals Essay <span class="required">*</span></label>
+            <textarea id="academic_goals_essay" name="academic_goals_essay" rows="8" required
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition resize-y"
+              placeholder="Describe your academic goals and aspirations (20 to 100 words)..."></textarea>
+            <div class="flex justify-between mt-1 text-xs">
+              <span id="wordCount" class="text-slate-500">0 words (required: 20 to 100)</span>
+              <span id="wordCountStatus" class="font-medium text-slate-500"></span>
+            </div>
+            <!-- <p class="error-msg hidden text-red-600 text-xs mt-1"></p> -->
+          </div>
+
+          <!-- Skills Proficiency Grid -->
+          <div>
+            <span class="block text-sm font-medium text-slate-700 mb-3">Skills Proficiency <span class="required">*</span></span>
+            <div class="overflow-x-auto -mx-2 px-2">
+              <table class="skills-table w-full min-w-[520px] border-collapse">
+                <thead>
+                  <tr class="bg-slate-50">
+                    <th class="text-left p-2 font-medium text-slate-600 border border-slate-200 rounded-tl-lg">Skill</th>
+                    <th class="p-2 font-medium text-slate-600 border border-slate-200 text-center">Poor</th>
+                    <th class="p-2 font-medium text-slate-600 border border-slate-200 text-center">Fair</th>
+                    <th class="p-2 font-medium text-slate-600 border border-slate-200 text-center">Good</th>
+                    <th class="p-2 font-medium text-slate-600 border border-slate-200 text-center rounded-tr-lg">Excellent</th>
+                  </tr>
+                </thead>
+                <tbody id="skillsGrid">
+                  <!-- populated by JS -->
+                </tbody>
+              </table>
+            </div>
+            <p class="error-msg hidden text-red-600 text-xs mt-1" data-skill-error></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Document Uploads -->
+      <section class="form-section">
+        <div class="form-section__header">
+          <h2>Document Uploads</h2>
+          <p>Accepted formats: PDF, JPG, PNG (max 10 MB each)</p>
+        </div>
+        <div class="form-section__body space-y-5">
+          <div class="file-field">
+            <label for="cet_result" class="block text-sm font-medium text-slate-700 mb-1">CET Result <span class="required">*</span></label>
+            <input type="file" id="cet_result" name="cet_result" accept=".pdf,.jpg,.jpeg,.png" required
+              class="block w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-brand-50 file:text-brand-700 file:font-medium hover:file:bg-brand-100" />
+            <p class="error-msg hidden text-red-600 text-xs mt-1"></p>
+          </div>
+          <div class="file-field">
+            <label for="shs_certificate" class="block text-sm font-medium text-slate-700 mb-1">Senior High Certificate of Completion <span class="required">*</span></label>
+            <input type="file" id="shs_certificate" name="shs_certificate" accept=".pdf,.jpg,.jpeg,.png" required
+              class="block w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-brand-50 file:text-brand-700 file:font-medium hover:file:bg-brand-100" />
+            <p class="error-msg hidden text-red-600 text-xs mt-1"></p>
+          </div>
+          <div class="file-field">
+            <label for="shs_report_card" class="block text-sm font-medium text-slate-700 mb-1">Senior High Report Card <span class="required">*</span></label>
+            <input type="file" id="shs_report_card" name="shs_report_card" accept=".pdf,.jpg,.jpeg,.png" required
+              class="block w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-brand-50 file:text-brand-700 file:font-medium hover:file:bg-brand-100" />
+            <p class="error-msg hidden text-red-600 text-xs mt-1"></p>
+          </div>
+
+          <!-- Upload progress -->
+          <div id="uploadProgressWrap" class="hidden">
+            <div class="flex justify-between text-sm mb-1">
+              <span class="font-medium text-slate-700">Uploading...</span>
+              <span id="uploadPercent" class="text-brand-600 font-semibold">0%</span>
+            </div>
+            <div class="upload-progress">
+              <div id="uploadProgressBar" class="upload-progress__bar" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feedback -->
+      <section class="form-section">
+        <div class="form-section__header">
+          <h2>Feedback</h2>
+        </div>
+        <div class="form-section__body">
+          <span class="block text-sm font-medium text-slate-700 mb-3">Form Clarity Rating</span>
+          <div class="flex flex-wrap gap-2" id="clarityRating">
+            <label class="clarity-btn flex items-center justify-center w-12 h-12 rounded-lg border-2 border-slate-200 cursor-pointer hover:border-brand-400 transition font-semibold text-slate-600">
+              <input type="radio" name="form_clarity_rating" value="1" class="sr-only" /> 1
+            </label>
+            <label class="clarity-btn flex items-center justify-center w-12 h-12 rounded-lg border-2 border-slate-200 cursor-pointer hover:border-brand-400 transition font-semibold text-slate-600">
+              <input type="radio" name="form_clarity_rating" value="2" class="sr-only" /> 2
+            </label>
+            <label class="clarity-btn flex items-center justify-center w-12 h-12 rounded-lg border-2 border-slate-200 cursor-pointer hover:border-brand-400 transition font-semibold text-slate-600">
+              <input type="radio" name="form_clarity_rating" value="3" class="sr-only" /> 3
+            </label>
+            <label class="clarity-btn flex items-center justify-center w-12 h-12 rounded-lg border-2 border-slate-200 cursor-pointer hover:border-brand-400 transition font-semibold text-slate-600">
+              <input type="radio" name="form_clarity_rating" value="4" class="sr-only" /> 4
+            </label>
+            <label class="clarity-btn flex items-center justify-center w-12 h-12 rounded-lg border-2 border-slate-200 cursor-pointer hover:border-brand-400 transition font-semibold text-slate-600">
+              <input type="radio" name="form_clarity_rating" value="5" class="sr-only" /> 5
+            </label>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">1 = Very unclear, 5 = Very clear (optional)</p>
+        </div>
+      </section>
+
+      <div id="formError" class="alert alert--error hidden"></div>
+
+      <button type="submit" id="submitBtn" class="btn btn--primary w-full sm:w-auto px-8 py-3">
+        Submit Registration
+      </button>
+    </form>
+  </main>
+
+  <footer class="site-footer max-w-4xl mx-auto px-4 py-6 text-center">
+    &copy; 2026 <strong>Sulu State University</strong> School of Computer Engineering— Student Registration System
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
